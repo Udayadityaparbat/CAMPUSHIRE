@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusHire - Questions Submission</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    /* Center questions form */
+    .questions-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: calc(100vh - 80px); /* Full screen minus navbar */
+      padding: 20px;
+      gap: 40px;
+    }
+
+    .questions-card {
+      background-color: #ffffff;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .questions-card h3 {
+      color: #2e7d32;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .btn-green {
+      width: 100%;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    /* Table styling */
+    .questions-table {
+      width: 100%;
+      max-width: 800px;
+      border-collapse: collapse;
+    }
+
+    .questions-table th, .questions-table td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+
+    .questions-table th {
+      background-color: #2e7d32;
+      color: #fff;
+    }
+
+    .questions-table tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+
+    .questions-table tr:hover {
+      background-color: #c8e6c9;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<div id="header-container"></div>
+
+<!-- Questions Submission Form -->
+<div class="container questions-container">
+
+  <div class="questions-card">
+    <!-- Logo -->
+    <img src="assets/image/KIIT-logo-HD.png" alt="KIIT Logo" style="height:80px; width:auto; margin-bottom:20px; display:block; margin-left:auto; margin-right:auto;">
+
+    <h3>Questions Submission</h3>
+    <form id="questionsForm">
+      <div class="mb-3">
+        <label for="companyName" class="form-label">Company Name</label>
+        <input type="text" class="form-control" id="companyName" placeholder="Enter company name" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="interviewType" class="form-label">Interview Type</label>
+        <select class="form-select" id="interviewType" required>
+          <option value="" disabled selected>Select interview type</option>
+          <option value="Coding">Coding</option>
+          <option value="HR">HR</option>
+          <option value="GD">Group Discussion</option>
+          <option value="Aptitude">Aptitude</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="conceptsAsked" class="form-label">Concepts / Topics Asked</label>
+        <textarea class="form-control" id="conceptsAsked" placeholder="Enter concepts, topics or questions asked" required></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-green mt-3">Submit</button>
+    </form>
+  </div>
+
+  <!-- Table to show submissions -->
+  <div class="questions-card">
+    <h3>Submitted Questions</h3>
+    <table class="questions-table" id="questionsTable">
+      <thead>
+        <tr>
+          <th>Company Name</th>
+          <th>Interview Type</th>
+          <th>Concepts / Topics Asked</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Submitted data will appear here -->
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Include Header -->
+<script>
+  fetch('header.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('header-container').innerHTML = data;
+
+      // Activate link switching inside header
+      const navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.forEach(l => l.classList.remove('active-link'));
+          link.classList.add('active-link');
+        });
+      });
+    });
+
+  // Handle questions form submission
+  const questionsForm = document.getElementById('questionsForm');
+  const questionsTableBody = document.querySelector('#questionsTable tbody');
+
+  questionsForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const companyName = document.getElementById('companyName').value.trim();
+    const interviewType = document.getElementById('interviewType').value;
+    const conceptsAsked = document.getElementById('conceptsAsked').value.trim();
+
+    const newRow = document.createElement('tr');
+    newRow.innerHTML = `
+      <td>${companyName}</td>
+      <td>${interviewType}</td>
+      <td>${conceptsAsked}</td>
+    `;
+
+    questionsTableBody.appendChild(newRow);
+
+    questionsForm.reset();
+  });
+</script>
+
+</body>
+</html>

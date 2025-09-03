@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusHire Insights</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root {
+      --primary-green: #2e7d32;
+      --card-bg: #ffffff;
+    }
+
+    body {
+      background-color: #f8f9fa;
+    }
+
+    .dashboard-container {
+      padding: 40px 20px;
+    }
+
+    .dashboard-title {
+      color: var(--primary-green);
+    }
+
+    .dashboard-card {
+      background-color: var(--card-bg);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+    }
+
+    .dashboard-card h4 {
+      color: var(--primary-green);
+      margin-bottom: 20px;
+    }
+
+    .table-container {
+      max-height: 500px;
+      overflow-y: auto;
+    }
+
+    @media (min-width: 992px) {
+      .bento-left {
+        max-height: 600px;
+        overflow-y: auto;
+      }
+    }
+
+    .active-link {
+      font-weight: bold;
+      color: var(--primary-green) !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div id="header-container"></div>
+
+  <!-- Insights Content -->
+  <div class="container dashboard-container">
+    <h2 class="text-center mb-4 dashboard-title">CampusHire Insights</h2>
+    <div class="row g-4">
+      
+      <!-- Left: Questions Preview -->
+      <div class="col-lg-6 bento-left">
+        <div class="dashboard-card">
+          <h4>Submitted Interview Questions</h4>
+          <div class="table-container">
+            <table class="table table-bordered table-striped" id="questionsPreviewTable">
+              <thead>
+                <tr>
+                  <th>Company Name</th>
+                  <th>Interview Type</th>
+                  <th>Concepts / Topics</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Dynamic data will be inserted here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Placement Stats Chart -->
+      <div class="col-lg-6">
+        <div class="dashboard-card">
+          <h4>Placement Statistics</h4>
+          <canvas id="placementChart" height="400"></canvas>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Load Header -->
+  <script>
+    fetch('header.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('header-container').innerHTML = data;
+
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+          if (link.href === window.location.href) link.classList.add('active-link');
+          link.addEventListener('click', () => {
+            navLinks.forEach(l => l.classList.remove('active-link'));
+            link.classList.add('active-link');
+          });
+        });
+      });
+  </script>
+
+  <!-- Insights Data and Chart -->
+  <script>
+    // Questions Data
+    const questionsData = [
+      { company: "Google", type: "Coding", concepts: "Arrays, Trees" },
+      { company: "Amazon", type: "HR", concepts: "Behavioral Questions" },
+      { company: "Microsoft", type: "GD", concepts: "Team Discussion" },
+    ];
+
+    // Placement Data
+    const placementData = [
+      { company: "Google", ctc: 50 },
+      { company: "Amazon", ctc: 35 },
+      { company: "Microsoft", ctc: 40 },
+      { company: "Flipkart", ctc: 25 },
+    ];
+
+    // Populate Questions Table
+    const questionsTableBody = document.querySelector('#questionsPreviewTable tbody');
+    questionsData.forEach(q => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${q.company}</td>
+        <td>${q.type}</td>
+        <td>${q.concepts}</td>
+      `;
+      questionsTableBody.appendChild(row);
+    });
+
+    // Prepare Chart Data
+    const companies = placementData.map(p => p.company);
+    const ctcs = placementData.map(p => p.ctc);
+    const highestCTC = Math.max(...ctcs);
+    const avgCTC = (ctcs.reduce((a, b) => a + b, 0) / ctcs.length).toFixed(2);
+
+    // Render Placement Chart
+    const ctx = document.getElementById('placementChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: companies,
+        datasets: [{
+          label: 'CTC (LPA)',
+          data: ctcs,
+          backgroundColor: 'rgba(46, 125, 50, 0.7)',
+          borderColor: '#2e7d32',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        plugins: {
+          title: {
+            display: true,
+            text: `Highest CTC: ${highestCTC} LPA | Avg CTC: ${avgCTC} LPA | Students Placed: ${placementData.length}`,
+            color: '#2e7d32',
+            font: { size: 16 }
+          }
+        },
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true,
+            title: { display: true, text: 'CTC (LPA)' }
+          },
+          x: {
+            title: { display: true, text: 'Companies' }
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+/* ================================
+   GENERAL STYLES
+================================= */
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #f5f5f5; /* Light grey background */
+    color: #333;
+}
+
+/* ================================
+   NAVBAR STYLES (GREEN THEME)
+================================= */
+.navbar {
+    background-color: #2e7d32; /* Dark green */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.navbar-logo {
+    height: 50px;      /* Logo height */
+    width: auto;       /* Maintain aspect ratio */
+    object-fit: contain;
+}
+
+/* Navbar Links */
+.nav-link {
+    font-size: 1.1rem;
+    color: #ffffff !important; /* White text */
+    transition: color 0.3s, font-weight 0.3s;
+}
+
+.nav-link:hover {
+    color: #a5d6a7 !important; /* Light green on hover */
+}
+
+.active-link {
+    color: #c8e6c9 !important; /* Slightly lighter green for active link */
+    font-weight: bold;
+}
+
+/* ================================
+   BUTTON STYLES
+================================= */
+.btn-green {
+    background-color: #2e7d32;
+    color: #ffffff;
+    border: none;
+    transition: background-color 0.3s;
+}
+
+.btn-green:hover {
+    background-color: #1b5e20;
+    color: #ffffff;
+}
+
+/* ================================
+   HEADINGS
+================================= */
+h1, h2, h3, h4, h5, h6 {
+    color: #2e7d32;
+}
+
+/* ================================
+   SECTIONS
+================================= */
+section {
+    padding: 40px 0;
+}
+
+/* ================================
+   AUTH FORMS (Register/Login)
+================================= */
+.auth-container {
+    min-height: calc(100vh - 80px); /* Full viewport minus navbar */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    padding: 20px;
+    flex-wrap: wrap;
+}
+
+.auth-card {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+.auth-card h3 {
+    color: #2e7d32;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* ================================
+   FOOTER
+================================= */
+footer {
+    background-color: #1b5e20;
+    color: #ffffff;
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* ================================
+   RESPONSIVE TWEAKS
+================================= */
+@media (max-width: 992px) {
+    .auth-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-link {
+        font-size: 1rem;
+    }
+}
+/* Page transition overlay */
+body {
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+body.fade-out {
+  opacity: 0;
+}
